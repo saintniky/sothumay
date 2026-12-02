@@ -331,6 +331,7 @@
         <input type="text" id="hunt-q" autocomplete="off" placeholder="Tìm từ khóa… vd: note 13, honor x8b, pin 5000"
           class="w-full pl-9 pr-16 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium">
         <button id="hunt-q-clear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black">XÓA</button>
+        <div id="hunt-sug" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-slate-200 rounded-2xl shadow-xl max-h-72 overflow-y-auto custom-scrollbar"></div>
       </div>
       <label class="flex items-center gap-2 shrink-0 cursor-pointer select-none">
         <input type="checkbox" id="hunt-q-all" class="w-4 h-4 accent-purple-600">
@@ -1316,6 +1317,60 @@ function drawHunt(){
 
 $("#hunt-scan").onclick=quetHoiNhomNut;
 
+/* ===== gợi ý mã máy ngay dưới ô tìm ===== */
+let SUG=[],SUGi=-1;
+function veGoiY(){
+  const el=$("#hunt-sug");if(!el)return;
+  const q=norm($("#hunt-q").value||"");
+  let l=S.models.slice();
+  if(q){
+    const tu=q.split(" ").filter(Boolean);
+    l=l.filter(m=>{const k=norm(fullName(m));return tu.every(w=>k.includes(w))});
+  }
+  l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name));
+  SUG=l.slice(0,14);SUGi=-1;
+  if(!SUG.length){
+    el.innerHTML=`<div class="px-3.5 py-3 text-xs font-medium text-slate-400">
+      Không có mã nào khớp. Nhấn <b>Enter</b> để tìm thẳng từ khóa này.</div>`;
+    el.classList.remove("hidden");paintIcons(el);return;
+  }
+  el.innerHTML=SUG.map((m,i)=>{
+    const sn=nhomCuaMay(m).length;
+    return `<button data-si="${i}" class="sug w-full text-left px-3.5 py-2.5 flex items-center gap-2 hover:bg-indigo-50 transition border-b border-slate-100 last:border-0">
+      <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[m.brand]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase shrink-0">${esc(m.brand)}</span>
+      <span class="font-bold text-slate-800 text-[13.5px] truncate flex-1">${esc(m.name)}</span>
+      <span class="text-[10.5px] font-bold ${sn?"text-blue-600":"text-slate-300"} shrink-0">${sn?sn+" nhóm":"chưa có nhóm"}</span>
+    </button>`}).join("");
+  el.classList.remove("hidden");paintIcons(el);
+}
+function anGoiY(){const el=$("#hunt-sug");if(el)el.classList.add("hidden");SUGi=-1}
+function chonGoiY(m){
+  anGoiY();
+  const kw=fullName(m);
+  $("#hunt-q").value=kw;HUNT.q=kw;
+  $("#hunt-q-clear").classList.remove("hidden");
+  try{navigator.clipboard?.writeText(kw)}catch(e){}
+  veNhom();drawHunt();
+  toast('Đã chọn "'+kw+'" — bấm Quét Hội Nhóm để tìm');
+}
+function sangGoiY(d){
+  if($("#hunt-sug").classList.contains("hidden")||!SUG.length)return;
+  SUGi=(SUGi+d+SUG.length)%SUG.length;
+  [...$("#hunt-sug").querySelectorAll(".sug")].forEach((b,i)=>
+    b.classList.toggle("bg-indigo-50",i===SUGi));
+}
+$("#hunt-q").addEventListener("focus",veGoiY);
+$("#hunt-q").addEventListener("click",veGoiY);
+$("#hunt-sug").addEventListener("mousedown",e=>{
+  const b=e.target.closest(".sug");if(!b)return;
+  e.preventDefault();
+  chonGoiY(SUG[+b.dataset.si]);
+});
+$("#hunt-q").addEventListener("blur",()=>setTimeout(anGoiY,150));
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#hunt-sug")&&!e.target.closest("#hunt-q"))anGoiY();
+});
+
 let qTimer=null;
 function doiTuKhoa(quet){
   HUNT.q=$("#hunt-q").value||"";
@@ -1324,8 +1379,19 @@ function doiTuKhoa(quet){
   drawHunt();
   if(quet&&HUNT.q.trim())quetHoiNhomNut();
 }
-$("#hunt-q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>doiTuKhoa(false),250)});
-$("#hunt-q").addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(qTimer);doiTuKhoa(true)}});
+$("#hunt-q").addEventListener("input",()=>{
+  veGoiY();
+  clearTimeout(qTimer);qTimer=setTimeout(()=>doiTuKhoa(false),250);
+});
+$("#hunt-q").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();sangGoiY(1);return}
+  if(e.key==="ArrowUp"){e.preventDefault();sangGoiY(-1);return}
+  if(e.key==="Escape"){anGoiY();return}
+  if(e.key==="Enter"){
+    if(SUGi>=0&&SUG[SUGi]){e.preventDefault();chonGoiY(SUG[SUGi]);return}
+    clearTimeout(qTimer);anGoiY();doiTuKhoa(true);
+  }
+});
 $("#hunt-q-clear").onclick=()=>{$("#hunt-q").value="";doiTuKhoa(false)};
 $("#hunt-q-all").onchange=e=>{HUNT.qAll=e.target.checked;drawHunt()};
 
