@@ -333,10 +333,6 @@
         <button id="hunt-q-clear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black">XÓA</button>
         <div id="hunt-sug" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border border-slate-200 rounded-2xl shadow-xl max-h-72 overflow-y-auto custom-scrollbar"></div>
       </div>
-      <label class="flex items-center gap-2 shrink-0 cursor-pointer select-none">
-        <input type="checkbox" id="hunt-q-all" class="w-4 h-4 accent-purple-600">
-        <span class="text-[11.5px] font-bold text-slate-600">Lấy cả máy ngoài bảng giá</span>
-      </label>
     </div>
 
     <div class="bg-white p-3 rounded-2xl border shadow-sm flex items-center gap-2 flex-wrap">
@@ -1192,7 +1188,7 @@ const SRC_LABEL={facebook:"Facebook"};
 const SRC_STYLE={facebook:"bg-blue-50 text-blue-700 border-blue-200"};
 const laTinNhom=x=>/\/groups\//.test(x.url||"");
 const SRC_KEY="sothumay.src";
-const HUNT={loaded:false,items:[],at:null,err:null,errs:[],onlyNew:false,q:"",qAll:false};
+const HUNT={loaded:false,items:[],at:null,err:null,errs:[],onlyNew:false,q:""};
 const SEEN_KEY="sothumay.seen";
 const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"[]")}catch(e){return[]}};
 const markSeen=ids=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify([...new Set([...seen(),...ids])].slice(-5000)))}catch(e){}};
@@ -1311,7 +1307,7 @@ function drawHunt(){
       <button class="hunt-copy px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy link</button>
       <button class="hunt-lead px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-calendar-plus"></i> Tạo hẹn</button>
     </div>
-  </div>`).join(""):'<div class="py-10 text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-radar text-lg"></i></div><p class="text-sm text-slate-400 font-medium">'+(HUNT.loaded?(HUNT.q?("Chưa có tin nào khớp <b>"+esc(HUNT.q)+"</b>.<br>Thử bỏ bớt chữ hoặc bật <b>Lấy cả máy ngoài bảng giá</b>."):"Chưa có tin nào.<br>Bấm <b>Quét Hội Nhóm</b> để bắt đầu."):"Gõ tên máy rồi bấm <b>Quét Hội Nhóm</b>.<br>Dấu trang sẽ gom bài trong từng nhóm về đây.")+'</p></div>';
+  </div>`).join(""):'<div class="py-10 text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-radar text-lg"></i></div><p class="text-sm text-slate-400 font-medium">'+(HUNT.loaded?(HUNT.q?("Chưa có tin nào khớp <b>"+esc(HUNT.q)+"</b>.<br>Thử bỏ bớt chữ, hoặc bấm XÓA để xem toàn bộ tin đã lấy về."):"Chưa có tin nào.<br>Bấm <b>Quét Hội Nhóm</b> để bắt đầu."):"Gõ tên máy rồi bấm <b>Quét Hội Nhóm</b>.<br>Dấu trang sẽ gom bài trong từng nhóm về đây.")+'</p></div>';
   paintIcons($("#view-hunt"));
 }
 
@@ -1393,7 +1389,6 @@ $("#hunt-q").addEventListener("keydown",e=>{
   }
 });
 $("#hunt-q-clear").onclick=()=>{$("#hunt-q").value="";doiTuKhoa(false)};
-$("#hunt-q-all").onchange=e=>{HUNT.qAll=e.target.checked;drawHunt()};
 
 async function importFacebook(){
   let clip="";try{clip=await navigator.clipboard.readText()}catch(e){}
@@ -1441,10 +1436,7 @@ function fbPayload(arr,quiet){
   const old=new Set(seen()),add=[];
   arr.forEach(a=>{
     const title=a.title||a.t||"";
-    const m=matchModel(title);
-    const q=HUNT.q.trim();
-    const hopQ=!!q&&norm(q).split(" ").filter(Boolean).every(w=>norm(title).includes(w));
-    if(!m&&!hopQ)return;        /* giữ tin khớp mã máy, hoặc khớp từ khóa đang tìm */
+    const m=matchModel(title);          /* có thì gắn nhãn mã máy, không có cũng vẫn giữ */
     const giaTr=(+(a.price||a.p)||0)/1e6;
     if(giaTr&&(giaTr<0.2||giaTr>60))return;
     const fid=String(a.id||a.i||Math.random());
