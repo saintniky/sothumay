@@ -339,6 +339,7 @@
       <button id="fb-setup" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5"><i class="fa-solid fa-users"></i>Quản lý hội nhóm</button>
       <span class="w-px h-5 bg-slate-200 mx-1"></span>
       <button id="f-new" class="hunt-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">Chỉ tin mới</button>
+      <button id="f-clear" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 transition">Xóa tin đã gom</button>
       <select id="hunt-sort" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 ml-auto">
         <option value="time">Mới đăng nhất</option>
         <option value="cheap">Giá rẻ nhất</option>
@@ -1188,7 +1189,19 @@ const SRC_LABEL={facebook:"Facebook"};
 const SRC_STYLE={facebook:"bg-blue-50 text-blue-700 border-blue-200"};
 const laTinNhom=x=>/\/groups\//.test(x.url||"");
 const SRC_KEY="sothumay.src";
-const HUNT={loaded:false,items:[],at:null,err:null,errs:[],onlyNew:false,q:""};
+const HUNT_KEY="sothumay.hunt";
+function hunt0(){
+  try{
+    const o=JSON.parse(localStorage.getItem(HUNT_KEY)||"null");
+    if(o&&Array.isArray(o.items))return {items:o.items,at:o.at?new Date(o.at):null,loaded:!!o.items.length};
+  }catch(e){}
+  return {items:[],at:null,loaded:false};
+}
+const _h0=hunt0();
+const HUNT={loaded:_h0.loaded,items:_h0.items,at:_h0.at,err:null,errs:[],onlyNew:false,q:""};
+function luuHunt(){
+  try{localStorage.setItem(HUNT_KEY,JSON.stringify({at:HUNT.at?HUNT.at.getTime():Date.now(),items:HUNT.items.slice(-600)}))}catch(e){}
+}
 const SEEN_KEY="sothumay.seen";
 const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"[]")}catch(e){return[]}};
 const markSeen=ids=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify([...new Set([...seen(),...ids])].slice(-5000)))}catch(e){}};
@@ -1446,7 +1459,7 @@ function fbPayload(arr,quiet){
   });
   const have=new Set(HUNT.items.map(x=>String(x.id)));
   const fresh=add.filter(x=>!have.has(String(x.id)));
-  HUNT.items=HUNT.items.concat(fresh);HUNT.loaded=true;HUNT.err=null;HUNT.at=new Date();
+  HUNT.items=HUNT.items.concat(fresh);HUNT.loaded=true;HUNT.err=null;HUNT.at=new Date();luuHunt();
   markSeen(add.map(x=>String(x.id)));
   drawHunt();
   if(!quiet)toast("Nhận "+arr.length+" tin — giữ "+add.length+", mới "+fresh.length);
@@ -1476,6 +1489,13 @@ function huntToggle(id,key){
   };
 }
 huntToggle("#f-new","onlyNew");
+$("#f-clear").onclick=async()=>{
+  if(!HUNT.items.length){toast("Chưa có tin nào","warn");return}
+  const ok=await uiConfirm({title:"Xóa toàn bộ tin đã gom?",
+    msg:"Bỏ "+HUNT.items.length+" tin đang hiển thị. Hội nhóm và mã máy vẫn giữ nguyên.",ok:"Xóa Hết"});
+  if(!ok)return;
+  HUNT.items=[];HUNT.at=null;HUNT.loaded=false;luuHunt();drawHunt();toast("Đã xóa");
+};
 
 function groupName(u){
   const m=String(u).match(/groups\/([^/?#]+)/);
