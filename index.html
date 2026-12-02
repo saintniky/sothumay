@@ -132,7 +132,10 @@
     <div class="space-y-1 flex-1">
       <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider px-2 pb-0.5">Chức Năng</p>
       <button data-tab="list" class="nav-btn w-full px-3 py-2.5 rounded-xl text-[13px] font-bold pill-tab-active transition-all flex items-center gap-3 text-left">
-        <i class="fa-solid fa-mobile-screen-button w-4 text-center text-sm"></i><span>Mã Máy &amp; Giá</span>
+        <i class="fa-solid fa-mobile-screen-button w-4 text-center text-sm"></i><span>Mã Máy</span>
+      </button>
+      <button data-tab="groups" class="nav-btn w-full px-3 py-2.5 rounded-xl text-[13px] font-bold pill-tab-inactive transition-all flex items-center gap-3 text-left">
+        <i class="fa-solid fa-users w-4 text-center text-sm"></i><span>Hội Nhóm</span>
       </button>
       <button data-tab="hunt" class="nav-btn w-full px-3 py-2.5 rounded-xl text-[13px] font-bold pill-tab-inactive transition-all flex items-center gap-3 text-left">
         <i class="fa-solid fa-radar w-4 text-center text-sm"></i><span>Săn Máy</span>
@@ -178,6 +181,7 @@
   <button data-tab="hunt" class="mnav-btn relative"><i class="fa-solid fa-radar"></i><span>Săn máy</span>
     <span id="hunt-dot-m" class="hidden absolute top-0.5 right-2 min-w-[16px] h-4 px-1 bg-rose-500 text-white text-[9px] font-black rounded-full items-center justify-center">0</span>
   </button>
+  <button data-tab="groups" class="mnav-btn"><i class="fa-solid fa-users"></i><span>Nhóm</span></button>
   <button data-tab="day" class="mnav-btn"><i class="fa-solid fa-handshake"></i><span>Lịch hẹn</span></button>
   <button data-tab="trip" class="mnav-btn"><i class="fa-solid fa-route"></i><span>Lịch trình</span></button>
 </nav>
@@ -192,8 +196,8 @@
       <div class="flex items-center gap-3 min-w-0">
         <div class="page-icon bg-gradient-to-br from-orange-500 to-pink-500"><i class="fa-solid fa-mobile-screen-button"></i></div>
         <div class="min-w-0">
-          <h2 class="page-title">Mã Máy &amp; Khoảng Giá</h2>
-          <p class="page-sub">Danh sách máy cần tìm, giá nhập – giá bán ra</p>
+          <h2 class="page-title">Danh Sách Mã Máy</h2>
+          <p class="page-sub">Máy cần tìm — dùng làm gợi ý khi gõ tìm kiếm</p>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap md:justify-end">
@@ -215,9 +219,6 @@
         <select id="fsort" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700">
           <option value="brand">Xếp theo hãng</option>
           <option value="name">Tên máy: A → Z</option>
-          <option value="cheap">Giá nhập: Thấp → Cao</option>
-          <option value="rich">Giá nhập: Cao → Thấp</option>
-          <option value="profit">Lãi dự kiến cao nhất</option>
         </select>
       </div>
       <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0" id="cnt">0 mã</p>
@@ -230,7 +231,7 @@
           <span class="section-dot bg-emerald-500 animate-pulse"></span>
           <h3 class="section-title">Danh Sách Mã Máy Cần Thu <span id="badge-cnt" class="normal-case text-emerald-600">(0 mã)</span></h3>
         </div>
-        <span class="text-[10.5px] font-bold text-slate-400 hidden sm:block">Đơn vị: triệu đồng</span>
+        <span class="text-[10.5px] font-bold text-slate-400 hidden sm:block">Bấm mã máy để tìm ngay</span>
       </div>
       <div class="hidden md:block overflow-x-auto custom-scrollbar">
         <table class="w-full text-left text-sm border-collapse">
@@ -238,10 +239,8 @@
             <tr>
               <th class="py-3.5 px-3 text-center w-12">STT</th>
               <th class="py-3.5 px-4">Mã Máy</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Giá Nhập</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Giá Bán Ra</th>
-              <th class="py-3.5 px-4 whitespace-nowrap hidden lg:table-cell">Lãi Dự Kiến</th>
-              <th class="py-3.5 px-4 text-center whitespace-nowrap">Tìm Trên Facebook</th>
+              <th class="py-3.5 px-4 whitespace-nowrap hidden lg:table-cell">Hội Nhóm Liên Quan</th>
+              <th class="py-3.5 px-4 text-center whitespace-nowrap">Tìm Nhanh</th>
               <th class="py-3.5 px-3 text-center w-24">Sửa</th>
             </tr>
           </thead>
@@ -262,54 +261,91 @@
     </div>
   </div>
 
+  <!-- ============ VIEW: HỘI NHÓM ============ -->
+  <div id="view-groups" class="space-y-4 hidden">
+    <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="page-icon bg-gradient-to-br from-blue-500 to-indigo-500"><i class="fa-solid fa-users"></i></div>
+        <div class="min-w-0">
+          <h2 class="page-title">Hội Nhóm Facebook</h2>
+          <p class="page-sub">Gắn hãng cho từng nhóm — tìm máy hãng nào chỉ lấy nhóm hãng đó</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap md:justify-end">
+        <button id="g-find" class="px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-magnifying-glass text-slate-500"></i><span>Tìm nhóm trên FB</span>
+        </button>
+        <button id="g-add" class="px-4 py-2 btn-grad text-white font-bold rounded-xl transition flex items-center gap-2 text-xs sm:text-sm">
+          <i class="fa-solid fa-plus"></i><span>Thêm Nhóm</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white p-3 rounded-2xl border shadow-sm flex items-center gap-2 flex-wrap">
+      <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Lọc theo hãng</span>
+      <div id="g-brands" class="flex items-center gap-1.5 flex-wrap"></div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="section-head">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="section-dot bg-blue-500 animate-pulse"></span>
+          <h3 class="section-title">Nhóm Đã Lưu <span id="g-count" class="normal-case text-blue-600">(0)</span></h3>
+        </div>
+        <span class="text-[10.5px] font-bold text-slate-400 hidden sm:block">Nhóm không gắn hãng = nhóm chung, luôn được tìm</span>
+      </div>
+      <div id="g-list" class="divide-y divide-slate-100"></div>
+    </div>
+  </div>
+
   <!-- ============ VIEW: SĂN MÁY ============ -->
   <div id="view-hunt" class="space-y-4 hidden">
     <div class="bg-white p-4 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-3 md:items-center justify-between">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="page-icon bg-gradient-to-br from-rose-500 to-orange-500"><i class="fa-solid fa-radar"></i></div>
+        <div class="page-icon bg-gradient-to-br from-blue-600 to-indigo-500"><i class="fa-solid fa-users"></i></div>
         <div class="min-w-0">
-          <h2 class="page-title">Săn Máy Tự Động</h2>
-          <p class="page-sub" id="hunt-sub">App tự quét tin mới trên Chợ Tốt, đối chiếu bảng giá của anh</p>
+          <h2 class="page-title">Săn Máy Hội Nhóm</h2>
+          <p class="page-sub" id="hunt-sub">Gõ tên máy, quét lần lượt các hội nhóm của hãng đó</p>
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap md:justify-end">
-        <select id="hunt-region" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700">
-          <option value="12000">Hà Nội</option>
-          <option value="">Toàn quốc</option>
-        </select>
-        <select id="hunt-limit" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700">
-          <option value="100">Quét 100 tin</option>
-          <option value="200">Quét 200 tin</option>
-          <option value="300">Quét 300 tin</option>
-        </select>
-        <button id="hunt-fbgo" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
-          <i class="fa-solid fa-store"></i><span>Quét Facebook</span>
-        </button>
-        <button id="hunt-fb" class="px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm" title="Dán thủ công nếu tab không tự mở">
+        <button id="hunt-fb" class="px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-bold rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm" title="Dán kết quả dấu trang">
           <i class="fa-solid fa-clipboard"></i><span class="hidden sm:inline">Dán tay</span>
         </button>
+        <button id="hunt-fbgo" class="px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
+          <i class="fa-solid fa-store"></i><span>Marketplace</span>
+        </button>
         <button id="hunt-scan" class="px-4 py-2 btn-grad text-white font-bold rounded-xl transition flex items-center gap-2 text-xs sm:text-sm">
-          <i class="fa-solid fa-radar"></i><span>Quét Ngay</span>
+          <i class="fa-solid fa-users"></i><span id="hunt-scan-txt">Quét Hội Nhóm</span>
         </button>
       </div>
     </div>
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="hunt-kpi"></div>
 
+    <div id="hunt-groups" class="hidden bg-white p-3 rounded-2xl border shadow-sm"></div>
+
+    <div class="bg-white p-3 rounded-2xl border shadow-sm flex flex-col sm:flex-row gap-2.5 sm:items-center">
+      <div class="relative flex-1 min-w-0">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input type="text" id="hunt-q" autocomplete="off" placeholder="Tìm từ khóa… vd: note 13, honor x8b, pin 5000"
+          class="w-full pl-9 pr-16 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium">
+        <button id="hunt-q-clear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black">XÓA</button>
+      </div>
+      <label class="flex items-center gap-2 shrink-0 cursor-pointer select-none">
+        <input type="checkbox" id="hunt-q-all" class="w-4 h-4 accent-purple-600">
+        <span class="text-[11.5px] font-bold text-slate-600">Lấy cả máy ngoài bảng giá</span>
+      </label>
+    </div>
+
     <div class="bg-white p-3 rounded-2xl border shadow-sm flex items-center gap-2 flex-wrap">
-      <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Nguồn</span>
-      <button data-src="chotot" class="src-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 transition">Chợ Tốt</button>
-      <button data-src="vuatot" class="src-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 transition">Vựa Tốt</button>
-      <button data-src="nhattao" class="src-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 transition">Nhật Tảo</button>
-      <button data-src="facebook" class="src-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 transition">Facebook</button>
-      <button id="fb-setup" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5"><i class="fa-solid fa-pen"></i>Cài đặt Facebook</button>
+      <button id="fb-setup" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition flex items-center gap-1.5"><i class="fa-solid fa-users"></i>Quản lý hội nhóm</button>
       <span class="w-px h-5 bg-slate-200 mx-1"></span>
-      <button id="f-deal" class="hunt-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">Chỉ món hời</button>
       <button id="f-new" class="hunt-f px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 text-slate-600 transition">Chỉ tin mới</button>
       <select id="hunt-sort" class="px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 ml-auto">
-        <option value="profit">Lãi cao nhất</option>
         <option value="time">Mới đăng nhất</option>
         <option value="cheap">Giá rẻ nhất</option>
+        <option value="rich">Giá cao nhất</option>
       </select>
     </div>
 
@@ -317,7 +353,7 @@
       <div class="section-head">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="section-dot bg-rose-500 animate-pulse"></span>
-          <h3 class="section-title">Tin Khớp Mã Máy Của Anh <span id="hunt-count" class="normal-case text-rose-600">(0)</span></h3>
+          <h3 class="section-title">Tin Lấy Về <span id="hunt-count" class="normal-case text-rose-600">(0)</span></h3>
         </div>
         <span class="text-[10.5px] font-bold text-slate-400" id="hunt-time">chưa quét</span>
       </div>
@@ -688,10 +724,43 @@ const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)?0:n
 const fmt=n=>(Math.round(n*10)/10).toFixed(1);
 const m2t=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
 const t2m=t=>{if(!t)return null;const p=String(t).split(":");return +p[0]*60+ +p[1]};
-const fresh=()=>SEED.map((m,i)=>({id:"m"+i,brand:m[0],name:m[1],bl:m[2],bh:m[3],sl:m[4],sh:m[5]}));
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.models)return o}}catch(e){}
+const fresh=()=>SEED.map((m,i)=>({id:"m"+i,brand:m[0],name:m[1]}));
+function load(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){
+      const o=JSON.parse(r);
+      if(o&&o.models){
+        o.models=o.models.map(m=>({id:m.id,brand:m.brand,name:m.name}));  /* bỏ giá cũ */
+        if(!Array.isArray(o.groups))o.groups=[];
+        return o;
+      }
+    }
+  }catch(e){}
   return {models:fresh(),days:{},fb:{groups:[],feeds:[]}}}
-function fbCfg(){if(!S.fb)S.fb={groups:[],feeds:[]};if(!S.fb.groups)S.fb.groups=[];if(!S.fb.feeds)S.fb.feeds=[];return S.fb}
+function fbCfg(){
+  if(!S.fb)S.fb={groups:[],feeds:[]};
+  if(!Array.isArray(S.fb.groups))S.fb.groups=[];
+  if(!Array.isArray(S.fb.feeds))S.fb.feeds=[];
+  /* nhóm cũ lưu dạng chuỗi link -> nâng lên đối tượng có hãng */
+  S.fb.groups=S.fb.groups.map(g=>typeof g==="string"
+    ? {id:"g"+Math.random().toString(36).slice(2,9),url:g,name:tenNhom(g),brands:[],note:""}
+    : Object.assign({id:"g"+Math.random().toString(36).slice(2,9),url:"",name:"",brands:[],note:""},g));
+  return S.fb;
+}
+function tenNhom(u){
+  const m=String(u||"").match(/groups\/([^\/?#]+)/);
+  if(!m)return "Nhóm Facebook";
+  return /^\d+$/.test(m[1])?("Nhóm "+m[1].slice(-6)):m[1].replace(/[-_.]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+/* nhóm hợp với một hãng: nhóm chưa gắn hãng nào thì coi là nhóm chung, luôn hợp */
+function nhomTheoHang(brand){
+  const gs=fbCfg().groups;
+  if(!brand)return gs;
+  const b=norm(brand);
+  return gs.filter(g=>!g.brands||!g.brands.length||g.brands.some(x=>norm(x)===b));
+}
+function nhomCuaMay(m){ return m?nhomTheoHang(m.brand):fbCfg().groups; }
 let S=load();
 const save=()=>{
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -722,14 +791,14 @@ function resetDT(){$("#l_time").value=CUR+"T09:00"}
 
 /* ============ ĐIỀU HƯỚNG ============ */
 function go(tab){
-  ["list","hunt","day","trip"].forEach(t=>$("#view-"+t).classList.toggle("hidden",t!==tab));
+  ["list","groups","hunt","day","trip"].forEach(t=>$("#view-"+t).classList.toggle("hidden",t!==tab));
   document.querySelectorAll(".nav-btn").forEach(b=>{
     const on=b.dataset.tab===tab;
     b.classList.toggle("pill-tab-active",on);b.classList.toggle("pill-tab-inactive",!on);
   });
   document.querySelectorAll(".mnav-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   if(tab==="trip")drawTrip();
-  if(tab==="hunt"&&!HUNT.loaded)scanChotot();
+  if(tab==="groups")drawGroups();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".nav-btn,.mnav-btn").forEach(b=>b.onclick=()=>go(b.dataset.tab));
@@ -751,9 +820,7 @@ function fullName(m){
 function fbBtns(m,big){
   const name=fullName(m);
   const q=encodeURIComponent(name+" cũ");
-  /* lọc sẵn: giá từ nửa mức nhập thấp đến mức bán thấp, tin 7 ngày, mới nhất lên đầu */
   const mkt="https://www.facebook.com/marketplace/hanoi/search/?query="+encodeURIComponent(name)+
-    "&minPrice="+Math.round(m.bl*0.5*1e6)+"&maxPrice="+Math.round(m.sl*1e6)+
     "&daysSinceListed=7&sortBy=creation_time_descend&exact=false";
   const sz=big?"flex-1 h-10 gap-1.5 text-[11.5px] font-bold":"w-8 h-8";
   const lbl=big?1:0;
@@ -769,63 +836,57 @@ function fbBtns(m,big){
 function filtered(){
   const q=$("#q").value.trim().toLowerCase(),fb=$("#fbrand").value,so=$("#fsort").value;
   let l=S.models.filter(m=>(!fb||m.brand===fb)&&(!q||(m.name+" "+m.brand).toLowerCase().includes(q)));
-  const by={brand:(a,b)=>a.brand.localeCompare(b.brand)||a.bl-b.bl,name:(a,b)=>a.name.localeCompare(b.name),
-    cheap:(a,b)=>a.bl-b.bl,rich:(a,b)=>b.bl-a.bl,profit:(a,b)=>(b.sl-b.bh)-(a.sl-a.bh)};
+  const by={brand:(a,b)=>a.brand.localeCompare(b.brand)||a.name.localeCompare(b.name),
+    name:(a,b)=>a.name.localeCompare(b.name)};
   return l.sort(by[so]||by.brand);
 }
 function drawList(){
   const l=filtered();
   $("#cnt").textContent=l.length+" / "+S.models.length+" mã";
   $("#badge-cnt").textContent="("+l.length+" mã)";
+  const chipNhom=(m)=>{
+    const gs=nhomCuaMay(m);
+    if(!gs.length)return '<span class="text-[11px] font-medium text-slate-400">chưa có nhóm nào</span>';
+    const t=gs.slice(0,3).map(g=>`<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">${esc(g.name)}</span>`).join(" ");
+    return t+(gs.length>3?`<span class="text-[10px] font-bold text-slate-400"> +${gs.length-3}</span>`:"");
+  };
   $("#rows").innerHTML=l.length?l.map((m,i)=>`<tr data-id="${m.id}">
     <td class="py-3 px-3 text-center text-xs font-bold text-slate-400">${i+1}</td>
     <td class="py-3 px-4">
       <div class="flex items-center gap-2 flex-wrap">
         <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[m.brand]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(m.brand)}</span>
-        <span class="font-bold text-slate-800 text-[13.5px]">${esc(m.name)}</span>
+        <button class="go-find font-bold text-slate-800 text-[13.5px] hover:text-purple-700 transition text-left">${esc(m.name)}</button>
       </div>
     </td>
-    <td class="py-3 px-4 whitespace-nowrap font-bold text-emerald-600 text-[13.5px]">
-      <span class="cell-edit" data-k="bl">${fmt(m.bl)}</span> – <span class="cell-edit" data-k="bh">${fmt(m.bh)}</span>
-    </td>
-    <td class="py-3 px-4 whitespace-nowrap font-bold text-indigo-600 text-[13.5px]">
-      <span class="cell-edit" data-k="sl">${fmt(m.sl)}</span> – <span class="cell-edit" data-k="sh">${fmt(m.sh)}</span>
-    </td>
-    <td class="py-3 px-4 whitespace-nowrap hidden lg:table-cell text-xs font-bold text-slate-500">+${fmt(m.sl-m.bh)} → +${fmt(m.sh-m.bl)}</td>
+    <td class="py-3 px-4 hidden lg:table-cell">${chipNhom(m)}</td>
     <td class="py-3 px-4">${fbBtns(m)}</td>
     <td class="py-3 px-3">
       <div class="flex items-center justify-center gap-1.5">
-        <button class="edit w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 hover:bg-indigo-100 transition" title="Sửa mã máy & giá"><i class="fa-solid fa-pen text-[11px]"></i></button>
+        <button class="edit w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-600 hover:bg-indigo-100 transition" title="Sửa mã máy"><i class="fa-solid fa-pen text-[11px]"></i></button>
         <button class="del w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-500 hover:bg-rose-100 transition" title="Xóa mã này"><i class="fa-regular fa-trash-can text-[11px]"></i></button>
       </div>
     </td>
-  </tr>`).join(""):`<tr><td colspan="7" class="py-10 text-center text-sm text-slate-400 font-medium">Không có mã nào khớp. Bấm <b>Thêm Mã Máy</b> để thêm.</td></tr>`;
+  </tr>`).join(""):`<tr><td colspan="5" class="py-10 text-center text-sm text-slate-400 font-medium">Không có mã nào khớp. Bấm <b>Thêm Mã Máy</b> để thêm.</td></tr>`;
   $("#cards").innerHTML=l.length?l.map(m=>`<div class="mobile-card p-3.5" data-id="${m.id}">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
         <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[m.brand]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(m.brand)}</span>
-        <div class="font-black text-slate-800 text-[15px] mt-1">${esc(m.name)}</div>
+        <button class="go-find block font-black text-slate-800 text-[15px] mt-1 text-left">${esc(m.name)}</button>
+        <div class="mt-1.5 flex flex-wrap gap-1">${chipNhom(m)}</div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button class="edit w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center" title="Sửa"><i class="fa-solid fa-pen text-xs"></i></button>
         <button class="del w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center" title="Xóa"><i class="fa-regular fa-trash-can text-xs"></i></button>
       </div>
     </div>
-    <div class="flex items-center gap-4 mt-2.5">
-      <div><p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Nhập</p>
-        <p class="cell-edit font-black text-emerald-600 text-[15px]">${fmt(m.bl)} – ${fmt(m.bh)}</p></div>
-      <div><p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Bán ra</p>
-        <p class="cell-edit font-black text-indigo-600 text-[15px]">${fmt(m.sl)} – ${fmt(m.sh)}</p></div>
-      <div><p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lãi</p>
-        <p class="font-bold text-slate-500 text-[13px]">+${fmt(m.sl-m.bh)}→+${fmt(m.sh-m.bl)}</p></div>
-    </div>
     <div class="mt-3">${fbBtns(m,true)}</div>
   </div>`).join(""):`<div class="py-10 text-center text-sm text-slate-400 font-medium">Không có mã nào khớp.</div>`;
-  $("#dl_models").innerHTML=S.models.map(m=>`<option>${esc(m.name)}</option>`).join("");
+  $("#dl_models").innerHTML=S.models.map(m=>`<option>${esc(fullName(m))}</option>`).join("");
   $("#dl_brands").innerHTML=brands().map(b=>`<option>${esc(b)}</option>`).join("");
   $("#dl_kw").innerHTML=FB_KW.map(k=>`<option>${esc(k)}</option>`).join("");
   paintIcons($("#view-list"));
 }
+
 ["q","fbrand","fsort"].forEach(i=>$("#"+i).addEventListener("input",drawList));
 $("#fbrand").addEventListener("change",drawList);$("#fsort").addEventListener("change",drawList);
 
@@ -836,10 +897,9 @@ async function onModelClick(e){
   if(fbA){
     const fn=fullName(m);
     try{navigator.clipboard?.writeText(fn)}catch(err){}
-    const gs=fbCfg().groups;
-    if(fbA.dataset.groups&&gs.length){
+    if(fbA.dataset.groups){
       e.preventDefault();
-      openGroupSearch(m,gs);
+      openGroupSearch(m);
       return;
     }
     toast('Đã copy "'+fn+'"');
@@ -853,34 +913,26 @@ async function onModelClick(e){
     return;
   }
   if(e.target.closest(".edit")){
-    const r=await uiForm({title:"Sửa Mã Máy",sub:m.name+" — đơn vị giá: triệu đồng",icon:"pen",ok:"Lưu Thay Đổi",okIcon:"floppy-disk",
+    const r=await uiForm({title:"Sửa Mã Máy",sub:fullName(m),icon:"pen",ok:"Lưu Thay Đổi",okIcon:"floppy-disk",
       fields:[{k:"brand",label:"Hãng",v:m.brand,type:"brand",half:1},
-              {k:"name",label:"Tên mã máy",v:m.name,half:1},
-              {k:"bl",label:"Giá nhập thấp",v:fmt(m.bl),half:1,mode:"decimal"},{k:"bh",label:"Giá nhập cao",v:fmt(m.bh),half:1,mode:"decimal"},
-              {k:"sl",label:"Giá bán thấp",v:fmt(m.sl),half:1,mode:"decimal"},{k:"sh",label:"Giá bán cao",v:fmt(m.sh),half:1,mode:"decimal"}]});
+              {k:"name",label:"Tên mã máy",v:m.name,half:1}]});
     if(!r)return;
     if(!r.name){toast("Chưa nhập tên mã máy","bad");return}
-    m.name=r.name;m.brand=r.brand||"Khác";["bl","bh","sl","sh"].forEach(k=>m[k]=num(r[k]));
+    m.name=r.name;m.brand=r.brand||"Khác";
     save();fillBrand();drawList();toast("Đã lưu "+m.name);return;
   }
-  if(e.target.closest(".cell-edit")){
-    const r=await uiForm({title:m.name,sub:"Sửa khoảng giá — đơn vị: triệu đồng",icon:"mobile-screen-button",ok:"Lưu Giá",okIcon:"floppy-disk",
-      fields:[{k:"bl",label:"Giá nhập thấp",v:fmt(m.bl),half:1,mode:"decimal"},{k:"bh",label:"Giá nhập cao",v:fmt(m.bh),half:1,mode:"decimal"},
-              {k:"sl",label:"Giá bán thấp",v:fmt(m.sl),half:1,mode:"decimal"},{k:"sh",label:"Giá bán cao",v:fmt(m.sh),half:1,mode:"decimal"}]});
-    if(r){["bl","bh","sl","sh"].forEach(k=>m[k]=num(r[k]));save();drawList();toast("Đã cập nhật giá "+m.name)}
-  }
+  /* bấm vào tên máy = tìm ngay máy đó */
+  if(e.target.closest(".go-find")){ timTheoMay(m); return; }
 }
 $("#rows").addEventListener("click",onModelClick);
 $("#cards").addEventListener("click",onModelClick);
 $("#btn-add-model").onclick=async()=>{
-  const r=await uiForm({title:"Thêm Mã Máy Mới",sub:"Máy cần tìm thu — đơn vị giá: triệu đồng",icon:"box-open",ok:"Thêm Vào Danh Sách",okIcon:"plus",
+  const r=await uiForm({title:"Thêm Mã Máy Mới",sub:"Máy cần tìm thu",icon:"box-open",ok:"Thêm Vào Danh Sách",okIcon:"plus",
     fields:[{k:"brand",label:"Hãng",type:"brand",half:1},
-            {k:"name",label:"Tên mã máy",ph:"vd: Redmi Note 14 Pro",half:1},
-            {k:"bl",label:"Giá nhập thấp",half:1,mode:"decimal",ph:"0"},{k:"bh",label:"Giá nhập cao",half:1,mode:"decimal",ph:"0"},
-            {k:"sl",label:"Giá bán thấp",half:1,mode:"decimal",ph:"0"},{k:"sh",label:"Giá bán cao",half:1,mode:"decimal",ph:"0"}]});
+            {k:"name",label:"Tên mã máy",ph:"vd: Redmi Note 14 Pro",half:1}]});
   if(!r)return;
   if(!r.name){toast("Chưa nhập tên mã máy","bad");return}
-  S.models.push({id:"m"+Date.now(),brand:r.brand||"Khác",name:r.name,bl:num(r.bl),bh:num(r.bh),sl:num(r.sl),sh:num(r.sh)});
+  S.models.push({id:"m"+Date.now(),brand:r.brand||"Khác",name:r.name});
   save();fillBrand();drawList();toast("Đã thêm "+r.name);
 };
 function flash(btn){const h=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check text-emerald-600"></i><span class="hidden sm:inline">Đã copy</span>';paintIcons(btn);setTimeout(()=>{btn.innerHTML=h;paintIcons(btn)},1600)}
@@ -906,8 +958,6 @@ function drawDay(){
   const leads=[...d.leads].sort((a,b)=>(t2m(a.time)??9999)-(t2m(b.time)??9999));
   const done=leads.filter(l=>l.st==="done"),live=leads.filter(l=>l.st!=="drop");
   const spent=done.reduce((s,l)=>s+num(l.price),0),need=live.reduce((s,l)=>s+num(l.price),0);
-  const est=done.reduce((s,l)=>{const m=S.models.find(x=>x.name.toLowerCase()===String(l.model||"").toLowerCase());
-    return s+(m?(m.sl+m.sh)/2-num(l.price):0)},0);
 
   $("#sb-date").textContent=vnDate(CUR);$("#m-date").textContent=vnDate(CUR);
   $("#sb-count").textContent=leads.length+" hẹn · "+done.length+" đã thu";
@@ -918,11 +968,11 @@ function drawDay(){
     kpiCard("Hẹn Trong Ngày",leads.length,(live.length)+" còn hiệu lực","text-slate-800","bg-indigo-50 text-indigo-600","fa-calendar-check")+
     kpiCard("Đã Thu Được",done.length+" máy",fmt(spent)+" tr đã chi","text-emerald-600","bg-emerald-50 text-emerald-600","fa-circle-check")+
     kpiCard("Tiền Cần Mang",fmt(need)+" tr","Tổng giá chốt các hẹn","text-amber-600","bg-amber-50 text-amber-600","fa-wallet")+
-    kpiCard("Lãi Dự Kiến",(est>=0?"+":"")+fmt(est)+" tr","Theo giá bán tham khảo","text-purple-600","bg-purple-50 text-purple-600","fa-chart-line");
+    kpiCard("Chưa Gặp",leads.filter(l=>l.st!=="done"&&l.st!=="drop").length,"còn phải đi trong ngày","text-purple-600","bg-purple-50 text-purple-600","fa-clock");
 
   $("#leads").innerHTML=leads.length?leads.map(l=>{
     const m=S.models.find(x=>x.name.toLowerCase()===String(l.model||"").toLowerCase());
-    const ref=m?`<span class="text-[11px] font-medium text-slate-400">tham khảo: nhập ${fmt(m.bl)}–${fmt(m.bh)} · bán ${fmt(m.sl)}–${fmt(m.sh)} tr</span>`:"";
+    const ref=m?`<span class="text-[11px] font-medium text-slate-400">${esc(m.brand)} · ${esc(m.name)}</span>`:"";
     const st=l.st==="done"?{b:"border-emerald-400",bg:"bg-emerald-50/40",t:"bg-emerald-100 text-emerald-700",n:"Đã thu"}
       :l.st==="drop"?{b:"border-slate-300",bg:"bg-slate-50/60 opacity-60",t:"bg-slate-200 text-slate-600",n:"Không mua"}
       :{b:"border-indigo-400",bg:"bg-white",t:"bg-indigo-100 text-indigo-700",n:"Chờ gặp"};
@@ -1006,21 +1056,149 @@ $("#leads").addEventListener("click",async e=>{
   save();drawDay();drawTrip();
 });
 
+/* ============ HỘI NHÓM FACEBOOK ============ */
+let G_FILTER="";
+
+function drawGroups(){
+  const gs=fbCfg().groups;
+  const bs=brands();
+  $("#g-brands").innerHTML=
+    `<button data-gb="" class="gb px-3 py-1.5 rounded-xl text-xs font-bold border transition ${G_FILTER?"border-slate-200 bg-slate-50 text-slate-500":"pill-tab-active"}">Tất cả</button>`+
+    bs.map(b=>`<button data-gb="${esc(b)}" class="gb px-3 py-1.5 rounded-xl text-xs font-bold border transition ${G_FILTER===b?"pill-tab-active":"border-slate-200 bg-slate-50 text-slate-500"}">${esc(b)}</button>`).join("");
+
+  const l=G_FILTER?nhomTheoHang(G_FILTER):gs;
+  $("#g-count").textContent="("+l.length+")";
+  $("#g-list").innerHTML=l.length?l.map(g=>`<div class="p-3.5" data-gid="${esc(g.id)}">
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="font-black text-slate-800 text-[15px]">${esc(g.name)}</span>
+          ${(g.brands&&g.brands.length)
+            ? g.brands.map(b=>`<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[b]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(b)}</span>`).join("")
+            : '<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 uppercase">Nhóm chung</span>'}
+        </div>
+        ${g.note?`<p class="text-xs font-medium text-slate-500 mt-1">${esc(g.note)}</p>`:""}
+        <p class="text-[10.5px] font-medium text-slate-400 mt-0.5 break-all">${esc(g.url)}</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button class="g-edit w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center" title="Sửa"><i class="fa-solid fa-pen text-xs"></i></button>
+        <button class="g-del w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-500 flex items-center justify-center" title="Xóa"><i class="fa-regular fa-trash-can text-xs"></i></button>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 flex-wrap mt-3">
+      <a href="${esc(g.url)}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-users"></i> Mở nhóm</a>
+      <button class="g-search px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass"></i> Tìm trong nhóm</a>
+    </div>
+  </div>`).join(""):`<div class="py-10 text-center">
+    <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-users text-lg"></i></div>
+    <p class="text-sm text-slate-400 font-medium">${G_FILTER?("Chưa có nhóm nào cho hãng <b>"+esc(G_FILTER)+"</b>."):"Chưa lưu nhóm nào.<br>Bấm <b>Thêm Nhóm</b> và dán link hội nhóm Facebook."}</p></div>`;
+  paintIcons($("#view-groups"));
+}
+
+async function formNhom(g){
+  const bs=brands();
+  const r=await uiForm({
+    title:g?"Sửa Nhóm":"Thêm Hội Nhóm",
+    sub:g?g.name:"Dán link nhóm Facebook anh hay vào",
+    icon:"users",ok:g?"Lưu Thay Đổi":"Thêm Nhóm",okIcon:g?"floppy-disk":"plus",
+    fields:[
+      {k:"url",label:"Link nhóm",v:g?g.url:"",ph:"https://www.facebook.com/groups/..."},
+      {k:"name",label:"Tên gọi",v:g?g.name:"",ph:"vd: Xiaomi 17 Ultra"},
+      {k:"brands",label:"Hãng của nhóm — ngăn bằng dấu phẩy, để trống = nhóm chung",v:g&&g.brands?g.brands.join(", "):"",
+       ph:bs.slice(0,4).join(", ")},
+      {k:"note",label:"Ghi chú",v:g?g.note:"",ph:"vd: nhóm đông, hay có máy nội địa"}
+    ]});
+  if(!r)return null;
+  if(!/^https?:\/\//.test(r.url||"")){toast("Link nhóm chưa đúng","bad");return null}
+  /* chuẩn hóa tên hãng về đúng chữ trong bảng mã máy */
+  const bl=(r.brands||"").split(",").map(x=>x.trim()).filter(Boolean).map(x=>{
+    const hit=bs.find(b=>norm(b)===norm(x));return hit||x;
+  });
+  return {url:r.url.trim(),name:(r.name||"").trim()||tenNhom(r.url),brands:bl,note:(r.note||"").trim()};
+}
+
+$("#g-add").onclick=async()=>{
+  const d=await formNhom(null);if(!d)return;
+  fbCfg().groups.push(Object.assign({id:"g"+Date.now()},d));
+  save();drawGroups();drawList();
+  toast("Đã thêm nhóm "+d.name);
+};
+$("#g-find").onclick=()=>{
+  window.open("https://www.facebook.com/search/groups/?q="+encodeURIComponent("thanh lý điện thoại"),"_blank","noopener");
+  toast("Thấy nhóm ưng thì copy link, quay lại bấm Thêm Nhóm","warn");
+};
+$("#g-brands").addEventListener("click",e=>{
+  const b=e.target.closest(".gb");if(!b)return;
+  G_FILTER=b.dataset.gb||"";drawGroups();
+});
+$("#g-list").addEventListener("click",async e=>{
+  const box=e.target.closest("[data-gid]");if(!box)return;
+  const c=fbCfg();
+  const g=c.groups.find(x=>x.id===box.dataset.gid);if(!g)return;
+  if(e.target.closest(".g-del")){
+    const ok=await uiConfirm({title:"Xóa nhóm này?",msg:`Bỏ <b class="font-bold text-rose-600">${esc(g.name)}</b> khỏi danh sách.`,ok:"Xác Nhận Xóa"});
+    if(ok){c.groups=c.groups.filter(x=>x.id!==g.id);save();drawGroups();drawList();toast("Đã xóa nhóm")}
+    return;
+  }
+  if(e.target.closest(".g-edit")){
+    const d=await formNhom(g);if(!d)return;
+    Object.assign(g,d);save();drawGroups();drawList();toast("Đã lưu "+g.name);
+    return;
+  }
+  if(e.target.closest(".g-search")){
+    const r=await uiForm({title:"Tìm Trong Nhóm",sub:g.name,icon:"magnifying-glass",ok:"Mở Tìm Kiếm",okIcon:"magnifying-glass",
+      fields:[{k:"kw",label:"Từ khóa",v:HUNT.q.trim(),list:"dl_models",ph:"vd: Redmi Note 14 Pro"}]});
+    if(!r||!r.kw)return;
+    window.open(groupSearchUrl(g,r.kw),"_blank","noopener");
+  }
+});
+
+/* ---- dải nhóm gợi ý trong tab Săn Máy ---- */
+function hangTheoTuKhoa(q){
+  if(!q)return "";
+  const nq=norm(q);
+  let best="",bl=0;
+  S.models.forEach(m=>{
+    const k=norm(fullName(m));
+    if(k&&nq.includes(norm(m.name))&&k.length>bl){best=m.brand;bl=k.length}
+  });
+  if(best)return best;
+  const b=brands().find(x=>nq.includes(norm(x)));
+  return b||"";
+}
+function veNhom(){
+  const wrap=$("#hunt-groups");if(!wrap)return;
+  const q=HUNT.q.trim();
+  if(!q){wrap.classList.add("hidden");return}
+  const hang=hangTheoTuKhoa(q);
+  const gs=hang?nhomTheoHang(hang):fbCfg().groups;
+  wrap.classList.remove("hidden");
+  wrap.innerHTML=`<div class="flex items-center gap-2 flex-wrap">
+    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">${hang?("Nhóm cho "+esc(hang)):"Hội nhóm"}</span>
+    ${gs.length?gs.map(g=>`<a href="${esc(groupSearchUrl(g,q))}" target="_blank" rel="noopener"
+        class="px-2.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100 text-[11.5px] font-bold transition flex items-center gap-1.5">
+        <i class="fa-solid fa-users"></i>${esc(g.name)}</a>`).join("")
+      :'<span class="text-xs font-medium text-slate-400">chưa có nhóm nào hợp — thêm ở tab Hội Nhóm</span>'}
+    ${gs.length?`<button id="hunt-gscan" class="px-2.5 py-1.5 rounded-xl btn-grad text-white text-[11.5px] font-bold transition flex items-center gap-1.5 ml-auto"><i class="fa-solid fa-radar"></i>Quét ${gs.length} nhóm</button>`:""}
+  </div>`;
+  paintIcons(wrap);
+  const b=$("#hunt-gscan");
+  if(b)b.onclick=()=>quetNhom(q,gs);
+}
+
 /* ============ SĂN MÁY (Chợ Tốt) ============ */
-const SRC_LABEL={chotot:"Chợ Tốt",vuatot:"Vựa Tốt",nhattao:"Nhật Tảo",facebook:"Facebook"};
-const SRC_STYLE={chotot:"bg-orange-50 text-orange-700 border-orange-200",
-  vuatot:"bg-sky-50 text-sky-700 border-sky-200",nhattao:"bg-violet-50 text-violet-700 border-violet-200",
-  facebook:"bg-blue-50 text-blue-700 border-blue-200"};
+const SRC_LABEL={facebook:"Facebook"};
+const SRC_STYLE={facebook:"bg-blue-50 text-blue-700 border-blue-200"};
+const laTinNhom=x=>/\/groups\//.test(x.url||"");
 const SRC_KEY="sothumay.src";
-function loadSrc(){try{const v=JSON.parse(localStorage.getItem(SRC_KEY));if(Array.isArray(v)&&v.length)return v}catch(e){}
-  return ["chotot","vuatot","nhattao"]}
-const HUNT={loaded:false,items:[],at:null,err:null,errs:[],onlyDeal:false,onlyNew:false,srcs:loadSrc()};
+const HUNT={loaded:false,items:[],at:null,err:null,errs:[],onlyNew:false,q:"",qAll:false};
 const SEEN_KEY="sothumay.seen";
 const seen=()=>{try{return JSON.parse(localStorage.getItem(SEEN_KEY)||"[]")}catch(e){return[]}};
-const markSeen=ids=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify([...new Set([...seen(),...ids])].slice(-3000)))}catch(e){}};
+const markSeen=ids=>{try{localStorage.setItem(SEEN_KEY,JSON.stringify([...new Set([...seen(),...ids])].slice(-5000)))}catch(e){}};
 
 const norm=t=>String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/gi,"d")
-  .toLowerCase().replace(/[^a-z0-9+]+/g," ").replace(/\s+/g," ").trim();
+  .toLowerCase().replace(/[^a-z0-9+]+/g," ").replace(/(\d)([a-z])/g,"$1 $2").replace(/([a-z])(\d)/g,"$1 $2")
+  .replace(/\s+/g," ").trim();
 
 function matchModel(title){
   const t=" "+norm(title)+" ";
@@ -1034,143 +1212,88 @@ function matchModel(title){
   return best;
 }
 const tr=v=>v/1e6;
+const tms=t=>!t?0:(typeof t==="number"?(t<1e12?t*1000:t):Date.parse(t)||0);
 function agoText(t){
-  if(!t)return "";
-  const ms=typeof t==="number"?(t<1e12?t*1000:t):Date.parse(t);
-  if(!ms||isNaN(ms))return "";
+  const ms=tms(t);if(!ms)return "";
   const p=Math.floor((Date.now()-ms)/60000);
   if(p<60)return p+" phút trước";
   if(p<1440)return Math.floor(p/60)+" giờ trước";
   return Math.floor(p/1440)+" ngày trước";
 }
-const tms=t=>!t?0:(typeof t==="number"?(t<1e12?t*1000:t):Date.parse(t)||0);
 
-async function scanChotot(){
-  const btn=$("#hunt-scan");btn.disabled=true;
-  $("#hunt-time").textContent="đang quét…";
-  HUNT.err=null;
-  const region=$("#hunt-region").value,want=+$("#hunt-limit").value||100;
-  const pages=Math.ceil(want/100);
-  HUNT.errs=[];
-  const jobs=[];
-
-  if(HUNT.srcs.includes("chotot"))jobs.push((async()=>{
-    let out=[];
-    for(let i=1;i<=pages;i++){
-      const r=await fetch("/api/chotot?limit=100&page="+i+"&region="+encodeURIComponent(region));
-      if(!r.ok)throw new Error("Chợ Tốt: HTTP "+r.status);
-      const j=await r.json();
-      if(j.error)throw new Error("Chợ Tốt: "+j.error);
-      out=out.concat((j.items||[]).map(x=>Object.assign({src:"chotot"},x)));
-      if(!j.items||j.items.length<100)break;
-    }
-    return out;
-  })());
-
-  if(HUNT.srcs.includes("facebook")){
-    const feeds=fbCfg().feeds;
-    if(!feeds.length)HUNT.errs.push("Facebook: chưa khai báo feed Google Alerts (bấm Cài đặt Facebook)");
-    feeds.forEach(f=>jobs.push((async()=>{
-      const r=await fetch("/api/feed?url="+encodeURIComponent(f));
-      if(!r.ok)throw new Error("Google Alerts: HTTP "+r.status);
-      const j=await r.json();
-      if(j.error)throw new Error("Google Alerts: "+j.error);
-      return (j.items||[]).map(x=>Object.assign({},x,{price:parsePrice((x.title||"")+" "+(x.body||""))*1e6}));
-    })()));
+/* nút chính: quét lần lượt các hội nhóm của hãng đang tìm */
+async function quetHoiNhomNut(){
+  let kw=HUNT.q.trim();
+  if(!kw){
+    const r=await uiForm({title:"Quét Hội Nhóm",sub:"Gõ tên máy cần tìm — gợi ý lấy từ danh sách mã máy",icon:"users",
+      ok:"Bắt Đầu Quét",okIcon:"radar",
+      fields:[{k:"kw",label:"Tên máy / từ khóa",list:"dl_models",ph:"vd: Redmi Note 14 Pro"}]});
+    if(!r||!r.kw)return;
+    kw=r.kw.trim();
+    HUNT.q=kw;
+    const box=$("#hunt-q");if(box)box.value=kw;
+    $("#hunt-q-clear")&&$("#hunt-q-clear").classList.remove("hidden");
+    veNhom();drawHunt();
   }
-
-  ["vuatot","nhattao"].forEach(src=>{
-    if(!HUNT.srcs.includes(src))return;
-    jobs.push((async()=>{
-      let out=[];
-      const np=Math.min(pages,3);
-      for(let i=1;i<=np;i++){
-        const r=await fetch("/api/scan?source="+src+"&page="+i);
-        if(!r.ok)throw new Error(SRC_LABEL[src]+": HTTP "+r.status);
-        const j=await r.json();
-        if(j.error)throw new Error(SRC_LABEL[src]+": "+j.error);
-        out=out.concat(j.items||[]);
-        if(!j.items||!j.items.length)break;
-      }
-      return out;
-    })());
-  });
-
-  if(!jobs.length){HUNT.err="Chưa chọn nguồn nào";btn.disabled=false;HUNT.loaded=true;drawHunt();return}
-  const got=await Promise.allSettled(jobs);
-  let raw=[];
-  got.forEach(g=>{ if(g.status==="fulfilled")raw=raw.concat(g.value); else HUNT.errs.push(String(g.reason&&g.reason.message||g.reason)) });
-  HUNT.err=raw.length?null:(HUNT.errs[0]||"Không lấy được tin nào");
-  const old=new Set(seen());
-  const out=[];
-  raw.forEach(a=>{
-    const m=matchModel(a.title);
-    if(!m)return;
-    const giaTr=tr(a.price);
-    if(!giaTr||giaTr<0.2||giaTr>60)return;
-    const banTB=(m.sl+m.sh)/2;
-    out.push(Object.assign({},a,{giaTr:giaTr,m:m,deal:giaTr<=m.bh,lai:banTB-giaTr,isNew:!old.has(String(a.id))}));
-  });
-  /* tin không ghi giá: vẫn hiện để anh tự xem */
-  raw.forEach(a=>{
-    if(a.price)return;
-    const m=matchModel(a.title);if(!m)return;
-    out.push(Object.assign({},a,{giaTr:0,m:m,deal:false,lai:0,isNew:!old.has(String(a.id))}));
-  });
-  HUNT.items=out.concat(HUNT.items.filter(x=>x.src==="facebook"));HUNT.at=new Date();HUNT.loaded=true;
-  btn.disabled=false;
-  drawHunt();
-  markSeen(raw.map(a=>String(a.id)));
-  const sw=out.filter(x=>x.deal).length;
-  if(HUNT.errs.length&&raw.length)toast(HUNT.errs.length+" nguồn lỗi — hai nguồn kia vẫn chạy","warn");
-  else toast(out.length?("Quét "+raw.length+" tin — khớp "+out.length+", món hời "+sw):("Quét "+raw.length+" tin, chưa có tin nào khớp"));
+  const hang=hangTheoTuKhoa(kw);
+  const gs=hang?nhomTheoHang(hang):fbCfg().groups;
+  if(!gs.length){
+    const ok=await uiConfirm({title:"Chưa có hội nhóm nào",danger:false,icon:"users",
+      msg:hang?("Chưa có nhóm nào gắn hãng <b class='font-bold text-slate-700'>"+esc(hang)+"</b>.<br>Thêm nhóm rồi quét lại."):"Chưa lưu nhóm nào trong app.",
+      ok:"Mở Tab Hội Nhóm",okIcon:"users"});
+    if(ok)go("groups");
+    return;
+  }
+  quetNhom(kw,gs);
 }
 
 function huntFiltered(){
   let l=HUNT.items.slice();
-  if(HUNT.onlyDeal)l=l.filter(x=>x.deal);
+  const q=HUNT.q.trim();
+  if(q){
+    const tu=norm(q).split(" ").filter(Boolean);
+    l=l.filter(x=>{
+      const nt=norm((x.title||"")+" "+(x.m?x.m.brand+" "+x.m.name:""));
+      return tu.every(w=>nt.includes(w));
+    });
+  }
   if(HUNT.onlyNew)l=l.filter(x=>x.isNew);
   const so=$("#hunt-sort").value;
-  const by={profit:(a,b)=>b.lai-a.lai,cheap:(a,b)=>a.giaTr-b.giaTr,time:(a,b)=>tms(b.time)-tms(a.time)};
-  return l.sort(by[so]||by.profit);
+  const by={time:(a,b)=>tms(b.time)-tms(a.time),cheap:(a,b)=>(a.giaTr||1e9)-(b.giaTr||1e9),rich:(a,b)=>b.giaTr-a.giaTr};
+  return l.sort(by[so]||by.time);
 }
 
 function drawHunt(){
-  const deal=HUNT.items.filter(x=>x.deal),fresh=HUNT.items.filter(x=>x.isNew);
-  const tongLai=deal.reduce((s,x)=>s+x.lai,0);
+  const fresh=HUNT.items.filter(x=>x.isNew);
+  const trongBang=HUNT.items.filter(x=>x.m);
+  const hang=hangTheoTuKhoa(HUNT.q.trim());
+  const soNhom=HUNT.q.trim()?(hang?nhomTheoHang(hang):fbCfg().groups).length:fbCfg().groups.length;
   $("#hunt-kpi").innerHTML=
-    kpiCard("Tin Khớp Mã",HUNT.items.length,"trong lần quét gần nhất","text-slate-800","bg-rose-50 text-rose-600","fa-radar")+
-    kpiCard("Món Hời",deal.length,"giá dưới mức nhập của anh","text-emerald-600","bg-emerald-50 text-emerald-600","fa-bolt")+
+    kpiCard("Tin Tìm Được",HUNT.items.length,"trong lần quét gần nhất","text-slate-800","bg-rose-50 text-rose-600","fa-radar")+
+    kpiCard("Khớp Mã Máy",trongBang.length,"có trong danh sách của anh","text-emerald-600","bg-emerald-50 text-emerald-600","fa-bolt")+
     kpiCard("Tin Mới",fresh.length,"chưa thấy ở lần quét trước","text-indigo-600","bg-indigo-50 text-indigo-600","fa-newspaper")+
-    kpiCard("Lãi Nếu Gom Hết",(tongLai>=0?"+":"")+fmt(tongLai)+" tr","theo giá bán tham khảo","text-purple-600","bg-purple-50 text-purple-600","fa-chart-line");
+    kpiCard("Hội Nhóm Hợp",soNhom,hang?("cho hãng "+hang):"tổng số nhóm đã lưu","text-blue-600","bg-blue-50 text-blue-600","fa-users");
 
   ["#hunt-dot","#hunt-dot-m"].forEach(id=>{const e=$(id);if(!e)return;
-    e.textContent=deal.length;e.classList.toggle("hidden",!deal.length);e.classList.toggle("flex",!!deal.length)});
+    e.textContent=fresh.length;e.classList.toggle("hidden",!fresh.length);e.classList.toggle("flex",!!fresh.length)});
 
   $("#hunt-count").textContent="("+huntFiltered().length+")";
-  $("#hunt-time").textContent=HUNT.at?("quét lúc "+HUNT.at.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):"chưa quét";
+  $("#hunt-time").textContent=HUNT.at?("lấy về lúc "+HUNT.at.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):"chưa có dữ liệu";
 
   if(HUNT.errs&&HUNT.errs.length&&HUNT.items.length){
     $("#hunt-sub").textContent="Nguồn lỗi: "+HUNT.errs.join(" · ");
   }else if(HUNT.items.length){
-    $("#hunt-sub").textContent="Quét "+HUNT.srcs.map(s=>SRC_LABEL[s]).join(" · ")+", đối chiếu bảng giá của anh";
-  }
-  if(HUNT.err){
-    $("#hunt-list").innerHTML='<div class="p-6 text-center">'+
-      '<div class="w-12 h-12 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3"><i class="fa-solid fa-triangle-exclamation text-lg"></i></div>'+
-      '<p class="text-sm font-bold text-slate-700 mb-1">Chưa gọi được Chợ Tốt</p>'+
-      '<p class="text-xs text-slate-500 leading-relaxed max-w-md mx-auto">Phần quét cần hai tệp <b>api/chotot.js</b> và <b>api/scan.js</b> nằm cùng repo, mở app bằng đường dẫn Vercel.<br><span class="text-slate-400">Chi tiết: '+esc([HUNT.err].concat(HUNT.errs||[]).filter(Boolean).join(' | '))+'</span></p></div>';
-    paintIcons($("#view-hunt"));return;
+    $("#hunt-sub").textContent="Gõ tên máy, quét lần lượt các hội nhóm của hãng đó";
   }
   const l=huntFiltered();
   $("#hunt-list").innerHTML=l.length?l.map(x=>`<div class="p-3.5" data-hid="${esc(String(x.id))}">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5 flex-wrap mb-1">
-          <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[x.m.brand]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(x.m.brand)}</span>
-          <span class="text-[11px] font-bold text-slate-500">${esc(x.m.name)}</span>
-          <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${SRC_STYLE[x.src]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(SRC_LABEL[x.src]||x.src||"")}</span>
-          ${x.deal?'<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 uppercase">Món hời</span>':''}
+          ${x.m?`<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${BRAND_STYLE[x.m.brand]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(x.m.brand)}</span>
+          <span class="text-[11px] font-bold text-slate-500">${esc(x.m.name)}</span>`
+          :'<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border bg-slate-100 text-slate-500 border-slate-200 uppercase">Ngoài bảng giá</span>'}
+          <span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md border ${SRC_STYLE[x.src]||"bg-slate-50 text-slate-600 border-slate-200"} uppercase">${esc(laTinNhom(x)?"Hội nhóm":(SRC_LABEL[x.src]||x.src||""))}</span>
           ${x.isNew?'<span class="text-[9.5px] font-black px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 uppercase">Mới</span>':''}
         </div>
         <p class="font-bold text-slate-800 text-[14px] leading-snug">${esc(x.title)}</p>
@@ -1178,9 +1301,8 @@ function drawHunt(){
         <p class="text-[10.5px] font-medium text-slate-400 mt-0.5 break-all">${esc(x.url||"")}</p>
       </div>
       <div class="text-right shrink-0">
-        <div class="text-lg font-black ${x.deal?"text-emerald-600":x.giaTr?"text-slate-800":"text-slate-400"} tabular-nums">${x.giaTr?fmt(x.giaTr)+" tr":"—"}</div>
-        <div class="text-[11px] font-bold ${x.lai>0?"text-purple-600":"text-slate-400"}">${x.giaTr?(x.lai>0?"lãi ~+"+fmt(x.lai):"không lãi"):"chưa rõ giá"}</div>
-        <div class="text-[10px] text-slate-400 font-medium">nhập ${fmt(x.m.bl)}–${fmt(x.m.bh)}</div>
+        <div class="text-lg font-black ${x.giaTr?"text-slate-800":"text-slate-400"} tabular-nums">${x.giaTr?fmt(x.giaTr)+" tr":"—"}</div>
+        <div class="text-[11px] font-bold text-slate-400">${x.giaTr?"giá rao":"chưa rõ giá"}</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 flex-wrap mt-3">
@@ -1188,11 +1310,24 @@ function drawHunt(){
       <button class="hunt-copy px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-regular fa-copy"></i> Copy link</button>
       <button class="hunt-lead px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-[11.5px] font-bold transition flex items-center gap-1.5"><i class="fa-solid fa-calendar-plus"></i> Tạo hẹn</button>
     </div>
-  </div>`).join(""):'<div class="py-10 text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-radar text-lg"></i></div><p class="text-sm text-slate-400 font-medium">'+(HUNT.loaded?"Lần quét này chưa có tin nào khớp bảng giá.<br>Thử tăng số tin quét hoặc chọn Toàn quốc.":"Bấm <b>Quét Ngay</b> để tìm tin mới.")+'</p></div>';
+  </div>`).join(""):'<div class="py-10 text-center"><div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3"><i class="fa-solid fa-radar text-lg"></i></div><p class="text-sm text-slate-400 font-medium">'+(HUNT.loaded?(HUNT.q?("Chưa có tin nào khớp <b>"+esc(HUNT.q)+"</b>.<br>Thử bỏ bớt chữ hoặc bật <b>Lấy cả máy ngoài bảng giá</b>."):"Chưa có tin nào.<br>Bấm <b>Quét Hội Nhóm</b> để bắt đầu."):"Gõ tên máy rồi bấm <b>Quét Hội Nhóm</b>.<br>Dấu trang sẽ gom bài trong từng nhóm về đây.")+'</p></div>';
   paintIcons($("#view-hunt"));
 }
 
-$("#hunt-scan").onclick=scanChotot;
+$("#hunt-scan").onclick=quetHoiNhomNut;
+
+let qTimer=null;
+function doiTuKhoa(quet){
+  HUNT.q=$("#hunt-q").value||"";
+  $("#hunt-q-clear").classList.toggle("hidden",!HUNT.q.trim());
+  veNhom();
+  drawHunt();
+  if(quet&&HUNT.q.trim())quetHoiNhomNut();
+}
+$("#hunt-q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>doiTuKhoa(false),250)});
+$("#hunt-q").addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(qTimer);doiTuKhoa(true)}});
+$("#hunt-q-clear").onclick=()=>{$("#hunt-q").value="";doiTuKhoa(false)};
+$("#hunt-q-all").onchange=e=>{HUNT.qAll=e.target.checked;drawHunt()};
 
 async function importFacebook(){
   let clip="";try{clip=await navigator.clipboard.readText()}catch(e){}
@@ -1207,21 +1342,31 @@ async function importFacebook(){
 }
 $("#hunt-fb").onclick=importFacebook;
 
-/* ---- Nút Quét Facebook: mở Marketplace đúng từ khóa, nhắc bấm dấu trang ---- */
+/* ---- Nút Quét Facebook: mở Marketplace và nạp hàng đợi từ khóa cho dấu trang ---- */
 const FB_KW=["redmi","honor","oppo","vivo","iqoo","realme","samsung galaxy a","poco","xiaomi","điện thoại cũ"];
+function kwMacDinh(){
+  const h=brands();
+  const map={Honor:"honor",Redmi:"redmi",Xiaomi:"xiaomi",POCO:"poco",Vivo:"vivo",
+             iQOO:"iqoo",OPPO:"oppo",Realme:"realme",Samsung:"samsung galaxy"};
+  const l=h.map(b=>map[b]).filter(Boolean);
+  return (l.length?l:["redmi","oppo","vivo"]).join(", ");
+}
 async function goFacebook(){
-  const gia=S.models.reduce((a,m)=>[Math.min(a[0],m.bl),Math.max(a[1],m.sl)],[99,0]);
-  const r=await uiForm({title:"Quét Facebook Marketplace",sub:"Mở trang tìm kiếm, rồi bấm dấu trang Quét Marketplace",icon:"store",ok:"Mở Marketplace",okIcon:"store",
-    fields:[{k:"kw",label:"Từ khóa",v:"redmi",list:"dl_kw",half:1},
+  const r=await uiForm({title:"Quét Facebook Marketplace",sub:"Mở Marketplace rồi bấm dấu trang Quét Marketplace",icon:"store",ok:"Mở Marketplace",okIcon:"store",
+    fields:[{k:"kw",label:"Từ khóa — ngăn nhau bằng dấu phẩy",v:HUNT.q.trim()||kwMacDinh(),type:"area",rows:3,
+             ph:"redmi, oppo, vivo, honor"},
             {k:"kv",label:"Khu vực",v:"hanoi",half:1},
-            {k:"min",label:"Giá từ (tr)",v:fmt(Math.max(0.3,gia[0]*0.5)),half:1,mode:"decimal"},
-            {k:"max",label:"Giá đến (tr)",v:fmt(gia[1]),half:1,mode:"decimal"}]});
+            {k:"ngay",label:"Tin trong (ngày)",v:"7",half:1,mode:"numeric"}]});
   if(!r||!r.kw)return;
-  const u="https://www.facebook.com/marketplace/"+(r.kv||"hanoi")+"/search?query="+encodeURIComponent(r.kw)+
-    "&minPrice="+Math.round(num(r.min)*1e6)+"&maxPrice="+Math.round(num(r.max)*1e6)+
-    "&daysSinceListed=7&sortBy=creation_time_descend";
+  const ds=r.kw.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+  if(!ds.length)return;
+  const u="https://www.facebook.com/marketplace/"+(r.kv||"hanoi")+"/search?query="+encodeURIComponent(ds[0])+
+    "&daysSinceListed="+(parseInt(r.ngay,10)||7)+"&sortBy=creation_time_descend"+
+    "#stm="+encodeURIComponent(ds.join("|"));
   window.open(u,"_blank","noopener");
-  toast("Đã mở Marketplace — bấm dấu trang Quét Marketplace trên trang đó","warn");
+  toast(ds.length>1
+    ? "Mở Marketplace — bấm dấu trang ở mỗi từ khóa, "+ds.length+" lượt"
+    : "Đã mở Marketplace — bấm dấu trang Quét Marketplace","warn");
 }
 $("#hunt-fbgo").onclick=goFacebook;
 
@@ -1230,21 +1375,23 @@ function fbPayload(arr,quiet){
   const old=new Set(seen()),add=[];
   arr.forEach(a=>{
     const title=a.title||a.t||"";
-    const m=matchModel(title);if(!m)return;
+    const m=matchModel(title);
+    const q=HUNT.q.trim();
+    const hopQ=!!q&&norm(q).split(" ").filter(Boolean).every(w=>norm(title).includes(w));
+    if(!m&&!hopQ)return;        /* giữ tin khớp mã máy, hoặc khớp từ khóa đang tìm */
     const giaTr=(+(a.price||a.p)||0)/1e6;
-    if(!giaTr||giaTr<0.2||giaTr>60)return;
+    if(giaTr&&(giaTr<0.2||giaTr>60))return;
     const fid=String(a.id||a.i||Math.random());
-    const banTB=(m.sl+m.sh)/2;
-    add.push({id:"fb"+fid,title:title,area:a.loc||a.l||"",seller:"",time:null,src:"facebook",
-      url:a.url||("https://www.facebook.com/marketplace/item/"+fid),
-      giaTr:giaTr,m:m,deal:giaTr<=m.bh,lai:banTB-giaTr,isNew:!old.has("fb"+fid)});
+    add.push({id:"fb"+fid,title:title,area:a.loc||a.l||"",seller:"",time:a.time||null,src:"facebook",
+      url:a.url||a.u||("https://www.facebook.com/marketplace/item/"+fid),
+      giaTr:giaTr||0,m:m||null,isNew:!old.has("fb"+fid)});
   });
   const have=new Set(HUNT.items.map(x=>String(x.id)));
   const fresh=add.filter(x=>!have.has(String(x.id)));
-  HUNT.items=HUNT.items.concat(fresh);HUNT.loaded=true;HUNT.err=null;
+  HUNT.items=HUNT.items.concat(fresh);HUNT.loaded=true;HUNT.err=null;HUNT.at=new Date();
   markSeen(add.map(x=>String(x.id)));
   drawHunt();
-  if(!quiet)toast("Nhận "+arr.length+" tin — khớp mã "+add.length+", mới "+fresh.length+", món hời "+add.filter(x=>x.deal).length);
+  if(!quiet)toast("Nhận "+arr.length+" tin — giữ "+add.length+", mới "+fresh.length);
   return add.length;
 }
 
@@ -1260,8 +1407,6 @@ function fbPayload(arr,quiet){
     toast(n?("Đã nhập "+n+" tin khớp mã từ Facebook"):"Không tin nào khớp bảng giá",n?"":"warn");},350);
 })();
 
-$("#hunt-region").onchange=scanChotot;
-$("#hunt-limit").onchange=scanChotot;
 $("#hunt-sort").onchange=drawHunt;
 function huntToggle(id,key){
   const b=$(id);
@@ -1272,79 +1417,80 @@ function huntToggle(id,key){
     drawHunt();
   };
 }
-huntToggle("#f-deal","onlyDeal");huntToggle("#f-new","onlyNew");
-
-function paintSrc(){
-  document.querySelectorAll(".src-f").forEach(b=>{
-    const on=HUNT.srcs.includes(b.dataset.src);
-    b.classList.toggle("pill-tab-active",on);
-    b.classList.toggle("bg-slate-50",!on);
-    b.classList.toggle("text-slate-500",!on);
-  });
-}
-document.querySelectorAll(".src-f").forEach(b=>{
-  b.onclick=()=>{
-    const s=b.dataset.src;
-    HUNT.srcs=HUNT.srcs.includes(s)?HUNT.srcs.filter(x=>x!==s):HUNT.srcs.concat(s);
-    if(!HUNT.srcs.length)HUNT.srcs=[s];
-    try{localStorage.setItem(SRC_KEY,JSON.stringify(HUNT.srcs))}catch(e){}
-    paintSrc();scanChotot();
-  };
-});
-paintSrc();
+huntToggle("#f-new","onlyNew");
 
 function groupName(u){
   const m=String(u).match(/groups\/([^/?#]+)/);
   if(!m)return u.replace(/^https?:\/\/(www\.)?facebook\.com\//,"");
   return /^\d+$/.test(m[1])?("Nhóm "+m[1].slice(0,8)):decodeURIComponent(m[1]).replace(/-/g," ");
 }
-function openGroupSearch(m,groups){
-  const q=encodeURIComponent(fullName(m));
+function groupSearchUrl(g,kw){
+  return String(g.url||"").replace(/\/+$/,"")+"/search/?q="+encodeURIComponent(kw);
+}
+function openGroupSearch(m){
+  const kw=fullName(m), q=encodeURIComponent(kw);
+  const groups=nhomCuaMay(m);
   uiResolve=null;
   UI.innerHTML=`<div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden border border-slate-100 flex flex-col max-h-[92vh]">
     <div class="mh-grad bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 px-5 py-4 flex justify-between items-center">
       <div class="flex items-center space-x-3 min-w-0">
         <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-base shrink-0"><i class="fa-solid fa-users"></i></div>
         <div class="min-w-0">
-          <h3 class="font-extrabold text-base leading-tight truncate">Tìm "${esc(fullName(m))}"</h3>
-          <p class="text-[11px] font-medium truncate">Đã copy tên máy · chọn nhóm để tìm</p>
+          <h3 class="font-extrabold text-base leading-tight truncate">Tìm "${esc(kw)}"</h3>
+          <p class="text-[11px] font-medium truncate">${groups.length} nhóm hợp với hãng ${esc(m.brand)} · đã copy tên máy</p>
         </div>
       </div>
       <button data-x class="w-8 h-8 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
     </div>
     <div class="p-4 space-y-2 overflow-y-auto custom-scrollbar">
-      ${groups.map(g=>`<a href="${esc(g.replace(/\/+$/,""))}/search/?q=${q}" target="_blank" rel="noopener"
+      ${groups.length?groups.map(g=>`<a href="${esc(groupSearchUrl(g,kw))}" target="_blank" rel="noopener"
         class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition">
-        <span class="text-sm font-bold text-slate-700 truncate">${esc(groupName(g))}</span>
-        <i class="fa-solid fa-magnifying-glass text-indigo-500 text-xs shrink-0"></i></a>`).join("")}
-      <a href="https://www.facebook.com/search/groups/?q=${encodeURIComponent(fullName(m)+" thanh lý")}" target="_blank" rel="noopener"
+        <span class="min-w-0">
+          <span class="block text-sm font-bold text-slate-700 truncate">${esc(g.name)}</span>
+          <span class="block text-[11px] font-medium text-slate-400 truncate">${g.brands&&g.brands.length?esc(g.brands.join(", ")):"nhóm chung"}${g.note?" · "+esc(g.note):""}</span>
+        </span>
+        <i class="fa-solid fa-magnifying-glass text-indigo-500 text-xs shrink-0"></i></a>`).join("")
+        :'<p class="text-sm text-slate-400 font-medium text-center py-4">Chưa có nhóm nào cho hãng này.<br>Vào tab <b>Hội Nhóm</b> để thêm.</p>'}
+      <a href="https://www.facebook.com/search/groups/?q=${encodeURIComponent(kw+" thanh lý")}" target="_blank" rel="noopener"
         class="flex items-center justify-between gap-2 p-3 rounded-xl bg-white border border-dashed border-slate-300 hover:border-indigo-400 transition">
         <span class="text-sm font-bold text-slate-500 truncate">Tìm nhóm mới trên Facebook</span>
         <i class="fa-solid fa-users text-slate-400 text-xs shrink-0"></i></a>
     </div>
-    <div class="px-5 py-3 bg-slate-50 border-t border-slate-100">
-      <p class="text-[11px] text-slate-500 font-medium">Mẹo: trong nhóm, bấm <b>Bài viết gần đây</b> để xem tin mới nhất trước.</p>
+    <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex gap-2">
+      <button data-x class="flex-1 py-2.5 px-4 border border-slate-300 text-slate-700 rounded-xl font-bold text-xs hover:bg-slate-100 transition">Đóng</button>
+      ${groups.length?`<button data-scan class="flex-1 py-2.5 px-4 btn-grad text-white rounded-xl font-bold text-xs flex items-center justify-center gap-1.5"><i class="fa-solid fa-radar"></i><span>Quét Lần Lượt ${groups.length} Nhóm</span></button>`:""}
     </div></div>`;
   UI.classList.remove("hidden");paintIcons(UI);
   UI.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>closeUI(null));
+  const sc=UI.querySelector("[data-scan]");
+  if(sc)sc.onclick=()=>{closeUI(null);quetNhom(kw,groups)};
 }
 
-$("#fb-setup").onclick=async()=>{
-  const c=fbCfg();
-  const r=await uiForm({title:"Cài Đặt Nguồn Facebook",sub:"Mỗi dòng một địa chỉ",icon:"facebook-f",ok:"Lưu Lại",okIcon:"floppy-disk",
-    fields:[
-      {k:"groups",label:"Hội nhóm của tôi (dán link group)",type:"area",rows:5,v:c.groups.join("\n"),
-        ph:"https://www.facebook.com/groups/123456789\nhttps://www.facebook.com/groups/thanhlydienthoaihanoi"},
-      {k:"feeds",label:"Feed Google Alerts (dán link RSS)",type:"area",rows:4,v:c.feeds.join("\n"),
-        ph:"https://www.google.com/alerts/feeds/00000000/11111111"}
-    ]});
-  if(!r)return;
-  const split=t=>String(t||"").split(/[\n\r]+/).map(x=>x.trim()).filter(x=>/^https?:\/\//.test(x));
-  c.groups=split(r.groups);c.feeds=split(r.feeds);
-  save();
-  toast("Đã lưu "+c.groups.length+" nhóm, "+c.feeds.length+" feed");
-  if(HUNT.srcs.includes("facebook"))scanChotot();
-};
+/* mở nhóm đầu tiên kèm hàng đợi cho dấu trang */
+function quetNhom(kw,groups){
+  if(!groups.length){toast("Chưa có nhóm nào","warn");return}
+  const urls=groups.map(g=>groupSearchUrl(g,kw));
+  const u=urls[0]+"#stm="+encodeURIComponent(urls.join("|"));
+  window.open(u,"_blank","noopener");
+  toast(groups.length>1
+    ? "Mở nhóm 1/"+groups.length+" — bấm dấu trang ở mỗi nhóm"
+    : "Đã mở nhóm — bấm dấu trang Quét Marketplace","warn");
+}
+
+/* bấm tên máy trong bảng = sang tab Săn Máy, điền từ khóa, mở danh sách nhóm */
+function timTheoMay(m){
+  const kw=fullName(m);
+  try{navigator.clipboard?.writeText(kw)}catch(e){}
+  HUNT.q=kw;
+  const box=$("#hunt-q");if(box)box.value=kw;
+  $("#hunt-q-clear")&&$("#hunt-q-clear").classList.remove("hidden");
+  go("hunt");
+  veNhom();
+  drawHunt();
+  openGroupSearch(m);
+}
+
+$("#fb-setup").onclick=()=>{ go("groups"); };
 
 $("#hunt-list").addEventListener("click",async e=>{
   const c=e.target.closest(".hunt-copy");
@@ -1496,7 +1642,7 @@ $("#copyPlan").onclick=()=>{
 };
 
 /* ============ KHỞI ĐỘNG ============ */
-resetDT();fillBrand();drawList();drawDay();drawTrip();paintIcons();
+fbCfg();resetDT();fillBrand();drawList();drawGroups();drawDay();drawTrip();paintIcons();
 </script>
 
 <!-- ===================== ĐỒNG BỘ FIREBASE =====================
